@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | Fashion Boutique</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            color: #9b6b52;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b47c61;
+        }
+
+        .cart {
+            background: #a8755a;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            height: 85vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),
+            url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 65px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #a8755a;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #754d39;
+            transform: translateY(-3px);
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            text-align: center;
+            padding: 70px 20px 35px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            color: #754d39;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        /* PRODUCTS */
+
+        .products {
+            padding: 20px 8% 80px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #a8755a;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 10%;
+            background: #f9f4f0;
+        }
+
+        .about img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #754d39;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 1.9;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* TESTIMONIALS */
+
+        .testimonials {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .review {
+            padding: 30px;
+            background: #f9f4f0;
+            border-radius: 5px;
+        }
+
+        .review p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .review h4 {
+            color: #a8755a;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #f9f4f0;
+            padding: 70px 10%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            color: #754d39;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            margin-bottom: 12px;
+            color: #666;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #292321;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d5a88e;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .hero {
+                height: 70vh;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .product-grid,
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about img {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="logo">ÉLÉGANCE</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#collection">Collection</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="cart">
+            🛍 Cart (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your Unique Style</h1>
+
+            <p>
+                Elevate your wardrobe with timeless fashion,
+                elegance and confidence. Discover the latest
+                boutique collections made just for you.
+            </p>
+
+            <a href="#collection" class="btn">
+                Explore Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- COLLECTION -->
+
+    <section id="collection">
+
+        <div class="section-title">
+            <h2>Our Collection</h2>
+            <p>Explore our exclusive fashion collection</p>
+        </div>
+
+        <div class="products">
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700" alt="Elegant women's dress">
+
+                    <div class="product-info">
+                        <h3>Elegant Dress</h3>
+                        <p class="price">₹2,499</p>
+                        <button class="btn" onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700" alt="Stylish fashion outfit">
+
+                    <div class="product-info">
+                        <h3>Casual Outfit</h3>
+                        <p class="price">₹1,899</p>
+                        <button class="btn" onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Fashion collection">
+
+                    <div class="product-info">
+                        <h3>Summer Collection</h3>
+                        <p class="price">₹2,199</p>
+                        <button class="btn" onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700" alt="Women's jacket">
+
+                    <div class="product-info">
+                        <h3>Classic Jacket</h3>
+                        <p class="price">₹2,799</p>
+                        <button class="btn" onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700" alt="Fashion accessories">
+
+                    <div class="product-info">
+                        <h3>Fashion Accessories</h3>
+                        <p class="price">₹999</p>
+                        <button class="btn" onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=700" alt="Trendy clothing">
+
+                    <div class="product-info">
+                        <h3>Trendy Wear</h3>
+                        <p class="price">₹1,599</p>
+                        <button class="btn" onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <img
+        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+        alt="Boutique interior">
+
+        <div class="about-text">
+
+            <h2>About Our Boutique</h2>
+
+            <p>
+                Welcome to ÉLÉGANCE, where fashion meets
+                creativity and individuality.
+
+                We believe every woman deserves to feel
+                beautiful, confident and stylish.
+
+                Our boutique brings you carefully selected
+                collections that combine modern trends
+                with timeless elegance.
+            </p>
+
+            <a href="#contact" class="btn">
+                Contact Us
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- REVIEWS -->
+
+    <section class="testimonials" id="reviews">
+
+        <div class="section-title">
+            <h2>What Our Customers Say</h2>
+            <p>Love, style and happy customers</p>
+        </div>
+
+        <div class="review-grid">
+
+            <div class="review">
+                <p>
+                    "Beautiful collection and amazing quality.
+                    I absolutely love shopping here!"
+                </p>
+                <h4>— Priya</h4>
+            </div>
+
+            <div class="review">
+                <p>
+                    "The designs are so elegant and trendy.
+                    Great shopping experience!"
+                </p>
+                <h4>— Ananya</h4>
+            </div>
+
+            <div class="review">
+                <p>
+                    "Excellent quality, beautiful styles and
+                    friendly customer service."
+                </p>
+                <h4>— Sneha</h4>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2>Get In Touch</h2>
+
+        <p>We would love to hear from you!</p>
+
+        <p>📍 Address: Your Boutique Address, India</p>
+
+        <p>📞 Phone: +91 98765 43210</p>
+
+        <p>✉ Email: elegance@example.com</p>
+
+        <a href="mailto:elegance@example.com" class="btn">
+            Email Us
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>ÉLÉGANCE</h3>
+
+        <p>
+            © 2026 ÉLÉGANCE Fashion Boutique.
+            All Rights Reserved.
+        </p>
+
+        <p>Designed with Love & Style ❤️</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let cartCount = 0;
+
+        function addToCart() {
+
+            cartCount++;
+
+            document.getElementById("cart-count").innerText =
+                cartCount;
+
+            alert("Product added to your cart!");
+
+        }
+
+    </script>
+
+</body>
+</html>
